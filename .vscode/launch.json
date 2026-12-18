@@ -1,0 +1,14 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "XhzbApplication",
+            "request": "launch",
+            "mainClass": "com.xhzb.XhzbApplication",
+            "projectName": "xhzb-admin",
+            "cwd": "${workspaceFolder}/backend/xhzb-admin",
+            "vmArgs": "-Dspring.devtools.restart.enabled=false"
+        }
+    ]
+}

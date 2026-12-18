@@ -1,0 +1,12 @@
+# WorkBuddy 本地工作数据（含原前后端仓库元数据备份）
+.workbuddy/
+
+# IDE / 本地环境
+.idea/
+*.iml
+*.log
+.DS_Store
+
+# 本地运行产物
+uploadPath/
+

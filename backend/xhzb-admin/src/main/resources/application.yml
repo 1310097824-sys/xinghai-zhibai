@@ -1,0 +1,102 @@
+# 项目相关配置
+ruoyi:
+  # 名称
+  name: RuoYi
+  # 版本
+  version: 3.9.0
+  # 版权年份
+  copyrightYear: 2025
+  # 文件路径 示例（ Windows配置D:/ruoyi/uploadPath，Linux配置 /home/ruoyi/uploadPath）
+  profile: D:/ruoyi/uploadPath
+  # 获取ip地址开关
+  addressEnabled: false
+  # 验证码类型 math 数字计算 char 字符验证
+  captchaType: math
+
+spring:
+  # 激活环境
+  profiles:
+    active: dev
+  # Spring AI 千问向量模型配置（OpenAI 兼容模式）
+  # 密钥从系统环境变量 DASHSCOPE_API_KEY 读取，这里不写明文
+  ai:
+    openai:
+      api-key: ${DASHSCOPE_API_KEY}
+      # 千问AI平台 OpenAI 兼容接口（官网域名是 qianwenaiapi.com，注意不是 qianwenaliapi.com）
+      # 平台给的完整地址是 .../compatible-mode/v1，但 Spring AI 会自动拼接 /v1/embeddings，
+      # 所以这里必须去掉 /v1，否则会变成 /v1/v1/embeddings 导致 404。
+      base-url: https://maas.qianwenaiapi.com/compatible-mode
+      embedding:
+        options:
+          model: qwen3.7-text-embedding-flash
+
+# DeepSeek API 配置（密钥从系统环境变量 DEEPSEEK_API_KEY 读取，这里不写明文）
+deepseek:
+  api-key: ${DEEPSEEK_API_KEY}
+
+# Dify 智能体（Dify-AI 对话）配置
+# 密钥从系统环境变量 DIFY_API_KEY 读取，这里不写明文
+dify:
+  # Dify 服务地址（必须带 /v1 后缀），可用环境变量 DIFY_BASE_URL 覆盖
+  base-url: ${DIFY_BASE_URL:http://127.0.0.1/v1}
+  # Dify Agent 应用密钥
+  api-key: ${DIFY_API_KEY}
+  # 建立连接超时时间（毫秒）
+  connect-timeout: 10000
+  # 普通接口（会话列表/历史消息/删除会话）响应超时时间（毫秒）
+  request-timeout: 30000
+  # 终端用户标识前缀，最终形如 xhzb_1
+  user-prefix: xhzb
+  # 会话列表默认条数
+  default-limit: 20
+
+# 用户配置
+user:
+  password:
+    # 密码最大错误次数
+    maxRetryCount: 5
+    # 密码锁定时间（默认10分钟）
+    lockTime: 10
+
+# token配置
+token:
+  # 令牌自定义标识
+  header: Authorization
+  # 令牌密钥：生产环境务必通过环境变量 JWT_SECRET 设置随机长字符串
+  secret: ${JWT_SECRET:change-this-secret-before-production}
+  # 令牌有效期（默认30分钟）
+  expireTime: 300000
+# MyBatisPlus配置
+mybatis-plus:
+  # 搜索指定包别名
+  typeAliasesPackage: com.xhzb.**.domain
+  # 配置mapper的扫描，找到所有的mapper.xml映射文件
+  mapperLocations: classpath*:mapper/**/*Mapper.xml
+  # 全局配置
+  global-config:
+    db-config:
+      id-type: auto   #id生成策略为自增
+  configuration:
+    map-underscore-to-camel-case: true    #字段与属性，自动转换为驼峰命名
+
+# PageHelper分页插件
+pagehelper:
+  helperDialect: mysql
+  supportMethodsArguments: true
+  params: count=countSql
+
+# Swagger配置
+swagger:
+  # 是否开启swagger
+  enabled: true
+  # 请求前缀
+  pathMapping: /dev-api
+
+# 防止XSS攻击
+xss:
+  # 过滤开关
+  enabled: true
+  # 排除链接（多个用逗号分隔）
+  excludes: /system/notice
+  # 匹配链接
+  urlPatterns: /system/*,/monitor/*,/tool/*

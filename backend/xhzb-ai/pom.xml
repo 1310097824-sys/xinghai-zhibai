@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.xhzb</groupId>
+        <artifactId>xhzb</artifactId>
+        <version>3.9.0</version>
+    </parent>
+
+    <artifactId>xhzb-ai</artifactId>
+    <description>星海智伴 AI 智能聊天模块</description>
+
+    <dependencies>
+        <!-- 公共模块（AjaxResult 等） -->
+        <dependency>
+            <groupId>com.xhzb</groupId>
+            <artifactId>xhzb-common</artifactId>
+        </dependency>
+
+        <!-- 护理平台模块（工具调用查询护理项目） -->
+        <dependency>
+            <groupId>com.xhzb</groupId>
+            <artifactId>xhzb-nursing-platform</artifactId>
+        </dependency>
+
+        <!-- Spring AI DeepSeek -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-deepseek</artifactId>
+        </dependency>
+
+        <!-- ChatClient API -->
+        <dependency>
+            <groupId>org.springframework.ai</groupId>
+            <artifactId>spring-ai-client-chat</artifactId>
+        </dependency>
+
+        <!-- MyBatis-Plus（聊天历史持久化到 MySQL） -->
+        <dependency>
+            <groupId>com.baomidou</groupId>
+            <artifactId>mybatis-plus-spring-boot3-starter</artifactId>
+        </dependency>
+
+        <!-- PDF 文档解析（知识库导入） -->
+        <dependency>
+            <groupId>org.apache.pdfbox</groupId>
+            <artifactId>pdfbox</artifactId>
+        </dependency>
+    </dependencies>
+</project>
